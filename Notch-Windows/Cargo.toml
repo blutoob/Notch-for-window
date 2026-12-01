@@ -1,0 +1,24 @@
+[package]
+name = "notch-demo"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tao = "0.37.3"
+wry = { version = "0.57.3", default-features = false }
+base64 = "0.22"
+windows = { version = "0.62.2", features = [
+    "Foundation_Collections", "Globalization", "Graphics_Imaging", "Media_Control", "Media_Ocr",
+    "Storage_Streams", "Win32_System_WinRT",
+] }
+windows-sys = { version = "0.52", features = [
+    "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_System_LibraryLoader", "Win32_Security", "Win32_System_Threading",
+    "Win32_Security_Cryptography",
+    "Win32_UI_HiDpi", "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+strip = true
